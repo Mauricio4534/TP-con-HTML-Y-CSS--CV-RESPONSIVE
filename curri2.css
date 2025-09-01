@@ -1,0 +1,142 @@
+ /* Estilos generales */
+* {
+    margin: 0;
+    top: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.cv-container {
+    display: grid;
+    /* Definimos las columnas para escritorio */
+    grid-template-columns: 1fr 3fr; 
+    /* Definimos las filas para escritorio */
+    grid-template-rows: auto repeat(4, auto); 
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: gainsboro;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Posicionamiento de las secciones para escritorio */
+.personal-info {
+    grid-column: 1 / span 2; 
+    grid-row: 1;
+    background-color: skyblue;
+    padding: 20px;
+    text-align: center;
+}
+
+.summary {
+    grid-column: 1 / span 2; 
+    grid-row: 2;
+}
+
+.skills {
+    grid-column: 1; 
+    grid-row: 3 / span 3; 
+    padding-right: 10px;
+    border-right: 1px solid #eee;
+}
+
+.experience {
+    grid-column: 2; 
+    grid-row: 3;
+}
+
+.education {
+    grid-column: 2; 
+    grid-row: 4; 
+}
+
+/* Nuevas secciones que puedes agregar */
+.projects {
+    grid-column: 2;
+    grid-row: 5;
+}
+
+/* Estilos generales para las secciones */
+section {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+h1, h2, h3 {
+    color: #0056b3;
+    margin-top: 0;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    margin-bottom: 5px;
+}
+
+.job-entry, .education-entry, .project-entry {
+    margin-bottom: 20px;
+}
+
+/* Posicionamiento de la imagen de perfil en la esquina superior izquierda */
+.personal-info {
+    position: relative; /* Es necesario para que el posicionamiento absoluto de la imagen funcione */
+}
+
+.profile-photo {
+    position: absolute; /* Saca a la imagen del flujo normal del documento */
+    top: 2%; /* 2% del alto del contenedor padre */
+    left: 2%; /* 2% del ancho del contenedor padre */
+    width: 15vw; /* 15% del ancho del viewport */
+    height: 15vw; /* Para mantener la proporción cuadrada */
+    object-fit: cover; /* Asegura que la imagen se ajuste bien sin distorsionarse */
+    border-radius: 50%; /* Opcional: para hacer la imagen redonda */
+    border: 2px solid #fff; /* Opcional: añade un borde */
+}
+
+/* Media Query para pantallas pequeñas */
+@media screen and (max-width: 600px) {
+    body {
+        background-color: aqua; /* Solo para prueba, puedes quitarlo */
+        margin: 10px;
+    }
+
+    .cv-container {
+        /* Cambiamos a una sola columna para que todo se apile */
+        grid-template-columns: 1fr; 
+        gap: 10px; /* Reducimos el espacio entre elementos */
+        padding: 10px;
+    }
+
+    /* Reseteamos el posicionamiento de las secciones para que ocupen toda la columna */
+    .personal-info, .summary, .skills, .experience, .education, .projects {
+        grid-column: 1 / span 1;
+        grid-row: auto; /* Ocupa las filas de forma automática */
+        border-right: none; /* Quitamos la línea divisoria */
+        padding: 15px; /* Ajustamos el padding */
+    }
+
+    .skills {
+        padding-right: 15px; /* Restablecemos el padding a un valor consistente */
+    }
+
+    .profile-photo {
+        position: static; /* En pantallas pequeñas, la imagen vuelve a su posición normal */
+        margin: 0 auto 10px; /* Y la centramos con un margen inferior */
+        display: block; /* La convierte en un elemento de bloque para poder centrarla */
+    }
+}
